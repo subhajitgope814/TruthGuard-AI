@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthGuard AI | Fake News Detection</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div>
+          <h2>TruthGuard<span> AI</span></h2>
+          <p>INTELLIGENCE PLATFORM</p>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <a href="#" class="menu-item active">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#analyzer" class="menu-item">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+          <span>News Analyzer</span>
+        </a>
+
+        <p class="menu-heading second-heading">TOOLS</p>
+
+        <a href="#text-analysis" class="menu-item">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Text Detection</span>
+        </a>
+
+        <a href="#url-analysis" class="menu-item">
+          <i class="fa-solid fa-link"></i>
+          <span>URL Detection</span>
+        </a>
+
+        <a href="#media-analysis" class="menu-item">
+          <i class="fa-solid fa-photo-film"></i>
+          <span>Media Detection</span>
+        </a>
+
+      </div>
+
+      <div class="sidebar-bottom">
+
+        <div class="security-card">
+          <i class="fa-solid fa-shield-heart"></i>
+          <h3>Stay Informed</h3>
+          <p>Think before you share. Verify before you trust.</p>
+        </div>
+
+        <div class="profile">
+          <div class="profile-avatar">TG</div>
+
+          <div>
+            <h4>Guest User</h4>
+            <p>Free Account</p>
+          </div>
+
+          <i class="fa-solid fa-ellipsis"></i>
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+
+        <div>
+          <p class="welcome-text">WELCOME TO TRUTHGUARD</p>
+          <h1>Intelligence Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+
+          <div class="system-status">
+            <span class="status-dot"></span>
+            System Online
+          </div>
+
+          <button class="notification-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+
+        <div class="hero-content">
+
+          <div class="hero-tag">
+            <i class="fa-solid fa-bolt"></i>
+            AI POWERED NEWS VERIFICATION
+          </div>
+
+          <h2>
+            Separate <span>Facts</span><br>
+            From Fiction.
+          </h2>
+
+          <p>
+            Analyze news content with intelligent AI technology.
+            Detect potentially misleading information before you share it.
+          </p>
+
+          <a href="#analyzer" class="hero-button">
+            Start Analysis
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+        <div class="hero-visual">
+
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <div class="shield-circle">
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <span class="shield-check">
+              <i class="fa-solid fa-check"></i>
+            </span>
+          </div>
+
+          <div class="floating-label label-top">
+            <i class="fa-solid fa-brain"></i>
+            AI Analysis
+          </div>
+
+          <div class="floating-label label-bottom">
+            <i class="fa-solid fa-lock"></i>
+            Smart Verification
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- DASHBOARD STATISTICS -->
+      <section class="stats-grid">
+
+        <div class="stat-card">
+
+          <div class="stat-icon purple">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+
+          <div>
+            <p>Total Analyses</p>
+            <h2 id="totalAnalyses">0</h2>
+            <span>Analyses performed</span>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+
+          <div>
+            <p>Potentially Real</p>
+            <h2 id="realCount">0</h2>
+            <span>Predicted as real</span>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-icon red">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+
+          <div>
+            <p>Potentially Fake</p>
+            <h2 id="fakeCount">0</h2>
+            <span>Predicted as fake</span>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+
+          <div>
+            <p>Model Status</p>
+            <h2 class="status-ready">Setup</h2>
+            <span>ML model not connected</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- NEWS ANALYZER -->
+      <section class="analyzer-section" id="analyzer">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="section-label">INTELLIGENT ANALYSIS</p>
+            <h2>News Verification Center</h2>
+            <p>Select a content type and submit it for analysis.</p>
+          </div>
+
+          <div class="ai-badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            AI Powered
+          </div>
+
+        </div>
+
+        <!-- ANALYSIS TABS -->
+        <div class="analysis-tabs">
+
+          <button class="tab-btn active" data-tab="text-analysis">
+            <i class="fa-solid fa-align-left"></i>
+            Text
+          </button>
+
+          <button class="tab-btn" data-tab="url-analysis">
+            <i class="fa-solid fa-link"></i>
+            News URL
+          </button>
+
+          <button class="tab-btn" data-tab="media-analysis">
+            <i class="fa-solid fa-video"></i>
+            Video / Reel
+          </button>
+
+          <button class="tab-btn" data-tab="image-analysis">
+            <i class="fa-solid fa-image"></i>
+            Image
+          </button>
+
+        </div>
+
+        <!-- TEXT ANALYSIS -->
+        <div class="analysis-panel active" id="text-analysis">
+
+          <label for="newsText">Paste your news content</label>
+
+          <textarea
+            id="newsText"
+            placeholder="Paste the news headline or complete article here..."
+          ></textarea>
+
+          <div class="input-footer">
+
+            <span>
+              <i class="fa-solid fa-circle-info"></i>
+              Enter meaningful news content.
+            </span>
+
+            <span id="textCounter">0 characters</span>
+
+          </div>
+
+          <button class="analyze-btn" id="textAnalyzeBtn">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            Analyze News
+          </button>
+
+        </div>
+
+        <!-- URL ANALYSIS -->
+        <div class="analysis-panel" id="url-analysis">
+
+          <label for="newsUrl">Enter News Article URL</label>
+
+          <div class="url-input-wrapper">
+            <i class="fa-solid fa-link"></i>
+
+            <input
+              type="url"
+              id="newsUrl"
+              placeholder="https://example.com/news/article"
+            >
+          </div>
+
+          <p class="input-hint">
+            Paste a publicly accessible news article URL.
+          </p>
+
+          <button class="analyze-btn" id="urlAnalyzeBtn">
+            <i class="fa-solid fa-globe"></i>
+            Analyze URL
+          </button>
+
+        </div>
+
+        <!-- VIDEO / REEL ANALYSIS -->
+        <div class="analysis-panel" id="media-analysis">
+
+          <label>Video / Reel Analysis</label>
+
+          <div class="upload-area">
+
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+            <h3>Upload Video or Transcript</h3>
+
+            <p>
+              Upload a supported video file or a text transcript.
+            </p>
+
+            <input
+              type="file"
+              id="videoFile"
+              accept="video/*,.txt,.srt,.vtt"
+            >
+
+            <label for="videoFile" class="upload-button">
+              Choose File
+            </label>
+
+            <p id="videoFileName" class="file-name">
+              No file selected
+            </p>
+
+          </div>
+
+          <button class="analyze-btn" id="videoAnalyzeBtn">
+            <i class="fa-solid fa-play"></i>
+            Analyze Media
+          </button>
+
+        </div>
+
+        <!-- IMAGE ANALYSIS -->
+        <div class="analysis-panel" id="image-analysis">
+
+          <label>News Image Analysis</label>
+
+          <div class="upload-area">
+
+            <i class="fa-solid fa-image"></i>
+
+            <h3>Upload News Image</h3>
+
+            <p>
+              Upload an image containing news text for OCR extraction.
+            </p>
+
+            <input
+              type="file"
+              id="imageFile"
+              accept="image/*"
+            >
+
+            <label for="imageFile" class="upload-button">
+              Choose Image
+            </label>
+
+            <p id="imageFileName" class="file-name">
+              No image selected
+            </p>
+
+          </div>
+
+          <button class="analyze-btn" id="imageAnalyzeBtn">
+            <i class="fa-solid fa-eye"></i>
+            Analyze Image
+          </button>
+
+        </div>
+
+        <!-- ANALYSIS RESULT -->
+        <div class="result-container" id="resultContainer" hidden>
+
+          <div class="result-header">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Analysis Result</h3>
+          </div>
+
+          <div id="resultContent">
+            Your analysis result will appear here.
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+
+        <p>
+          © 2026 TruthGuard AI. Built for a safer information world.
+        </p>
+
+        <p>
+          AI predictions are not proof of factual accuracy.
+          Always verify with reliable sources.
+        </p>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
